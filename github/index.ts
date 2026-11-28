@@ -2,7 +2,7 @@ import * as gh from '@pulumi/github';
 import { Config, Input, output } from '@pulumi/pulumi';
 import './community';
 import * as allRepos from './repos';
-import { ci, terraformProviderAtproto, terraformProviderNetgear, theclusterOperator, wishlists } from './repos';
+import { ci, kubepkgs, pkgs, pulumipkgs, terraformProviderAtproto, terraformProviderNetgear, theclusterOperator, wishlists } from './repos';
 
 // The Terraform Registry checks provider releases against every key registered on
 // the namespace, so one key signs them all. The registry accepts RSA and DSA keys only.
@@ -29,6 +29,16 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 	selectedRepositoryIds: releaseAppRepoIds,
 });
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
+
+// The package-updates App is installed on the package collections alone.
+const collectionRepoIds = [pkgs, pulumipkgs, kubepkgs].map(x => x.repo.repoId);
+new gh.ActionsOrganizationVariable('PACKAGE_UPDATES_APP_CLIENT_ID', {
+	variableName: 'PACKAGE_UPDATES_APP_CLIENT_ID',
+	value: config.require('packageUpdatesAppClientId'),
+	visibility: 'selected',
+	selectedRepositoryIds: collectionRepoIds,
+});
+selectedOrgSecret('PACKAGE_UPDATES_APP_PRIVATE_KEY', config.requireSecret('packageUpdatesAppPrivateKey'), collectionRepoIds);
 
 export const repos = output(Object.values(allRepos).map(x => x.repo.name)).apply(names => [...names].sort());
 
