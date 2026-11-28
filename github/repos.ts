@@ -209,7 +209,6 @@ export const pulumiTalosNative = new PublicRepo('pulumi-talos-native', {
 export const pulumipkgs = new PublicRepo('pulumipkgs', {
 	description: 'Pulumi, providers, and plugins packaged for Nix',
 	topics: ['nix', 'nixpkgs', 'nix-flake', 'pulumi'],
-	githubChecks: ['build'],
 });
 
 export const pkgs = new PublicRepo('pkgs', {
