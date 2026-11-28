@@ -38,7 +38,11 @@ new gh.ActionsOrganizationVariable('PACKAGE_UPDATES_APP_CLIENT_ID', {
 	visibility: 'selected',
 	selectedRepositoryIds: collectionRepoIds,
 });
-selectedOrgSecret('PACKAGE_UPDATES_APP_PRIVATE_KEY', config.requireSecret('packageUpdatesAppPrivateKey'), collectionRepoIds);
+selectedOrgSecret(
+	'PACKAGE_UPDATES_APP_PRIVATE_KEY',
+	config.requireSecret('packageUpdatesAppPrivateKey'),
+	collectionRepoIds,
+);
 
 export const repos = output(Object.values(allRepos).map(x => x.repo.name)).apply(names => [...names].sort());
 
