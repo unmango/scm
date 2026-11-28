@@ -2,7 +2,22 @@ import * as gh from '@pulumi/github';
 import { Config, Input, output } from '@pulumi/pulumi';
 import './community';
 import * as allRepos from './repos';
-import { ci, terraformProviderAtproto, terraformProviderNetgear, theclusterOperator, wishlists } from './repos';
+import {
+	charts,
+	ci,
+	enclave,
+	go,
+	goFp,
+	kubepkgs,
+	pkgs,
+	pulumipkgs,
+	scm,
+	terraformProviderAtproto,
+	terraformProviderNetgear,
+	tfpkgs,
+	theclusterOperator,
+	wishlists,
+} from './repos';
 
 // The Terraform Registry checks provider releases against every key registered on
 // the namespace, so one key signs them all. The registry accepts RSA and DSA keys only.
@@ -29,6 +44,10 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 	selectedRepositoryIds: releaseAppRepoIds,
 });
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
+
+// Public repos only: the cache is public.
+const cachixRepos = [charts, enclave, go, goFp, kubepkgs, pkgs, pulumipkgs, scm, tfpkgs, theclusterOperator];
+selectedOrgSecret('CACHIX_AUTH_TOKEN', config.requireSecret('cachixAuthToken'), cachixRepos.map(x => x.repo.repoId));
 
 export const repos = output(Object.values(allRepos).map(x => x.repo.name)).apply(names => [...names].sort());
 

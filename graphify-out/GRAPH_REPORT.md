@@ -1,17 +1,17 @@
-# Graph Report - scm  (2026-11-25)
+# Graph Report - scm-cachix  (2026-11-28)
 
 ## Corpus Check
-- 33 files · ~7,714 words
+- 34 files · ~8,012 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .lock 1, .nix 1)
+- Unclassified: 8 file(s) not represented in the graph (top: (none) 6, .lock 1, .envrc 1)
 
 ## Summary
-- 225 nodes · 298 edges · 14 communities (13 shown, 1 thin omitted)
+- 228 nodes · 305 edges · 14 communities (13 shown, 1 thin omitted)
 - Extraction: 94% EXTRACTED · 5% INFERRED · 1% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1519ad10`
+- Built from commit: `36937d71`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,11 +37,11 @@
 3. `Provider` - 10 edges
 4. `@pulumi/pulumi` - 7 edges
 5. `pulumi CI job (pulumi-prod concurrency, thecluster runner)` - 7 edges
-6. `Repo` - 6 edges
-7. `@pulumi/github` - 6 edges
-8. `Agent contribution` - 6 edges
-9. `Disclosure` - 6 edges
-10. `ADR 0001: Agents never merge, enforced by policy rather than required approvals` - 6 edges
+6. `@pulumi/github` - 6 edges
+7. `Agent contribution` - 6 edges
+8. `Disclosure` - 6 edges
+9. `ADR 0001: Agents never merge, enforced by policy rather than required approvals` - 6 edges
+10. `AGENTS.md (scm)` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Review bot` --semantically_similar_to--> `AI review bots (advisory only)`  [INFERRED] [semantically similar]
@@ -66,8 +66,8 @@
 ## Communities (14 total, 1 thin omitted)
 
 ### Community 0 - "GitHub repo declarations"
-Cohesion: 0.05
-Nodes (40): github/index.ts (org Actions secrets, repos output), actions, aferox, apis, architecture, charts, clanOperator, cloudflareOperator (+32 more)
+Cohesion: 0.06
+Nodes (30): github/index.ts (org Actions secrets, repos output), actions, aferox, apis, architecture, clanOperator, cloudflareOperator, containers (+22 more)
 
 ### Community 1 - "Package dependencies"
 Cohesion: 0.08
@@ -79,11 +79,11 @@ Nodes (19): github/community.ts (commits community health files to unmango/.gith
 
 ### Community 3 - "Repo components"
 Cohesion: 0.12
-Nodes (19): ForkPrApproval, LabelArgs, PrivateRepo, PrivateRepoArgs, adminBypass, defaultGitHubChecks, getGitHubStatusChecks(), getRequiredStatusChecks() (+11 more)
+Nodes (18): LabelArgs, PrivateRepo, PrivateRepoArgs, adminBypass, defaultGitHubChecks, getGitHubStatusChecks(), getRequiredStatusChecks(), getStatusChecks() (+10 more)
 
 ### Community 4 - "Org secrets and community files"
-Cohesion: 0.17
-Nodes (9): config, providerRepos, releaseAppRepoIds, releaseSigningSecrets, repos, ci, terraformProviderAtproto, terraformProviderNetgear (+1 more)
+Cohesion: 0.09
+Nodes (20): cachixRepos, config, providerRepos, releaseAppRepoIds, releaseSigningSecrets, repos, charts, ci (+12 more)
 
 ### Community 5 - "CI, auth and Gitea config"
 Cohesion: 0.13
@@ -94,8 +94,8 @@ Cohesion: 0.13
 Nodes (14): compilerOptions, experimentalDecorators, forceConsistentCasingInFileNames, module, moduleResolution, noFallthroughCasesInSwitch, noImplicitReturns, outDir (+6 more)
 
 ### Community 7 - "Gitea program"
-Cohesion: 0.14
-Nodes (11): AppAuth, appJwt(), ApprovalPolicy, approvalRequest(), Auth, failure(), ForkPrApprovalArgs, headers (+3 more)
+Cohesion: 0.13
+Nodes (12): AppAuth, appJwt(), ApprovalPolicy, approvalRequest(), Auth, failure(), ForkPrApproval, ForkPrApprovalArgs (+4 more)
 
 ### Community 8 - "Agent docs and labels"
 Cohesion: 0.20
@@ -111,7 +111,7 @@ Nodes (6): ./tsconfig.json, compilerOptions, allowJs, noEmit, extends, include
 
 ### Community 11 - "Renovate config"
 Cohesion: 0.33
-Nodes (5): automerge, extends, $schema, github>UnstoppableMango/renovate-config, schedule:monthly
+Nodes (5): extends, $schema, github>UnstoppableMango/renovate-config, github>UnstoppableMango/renovate-config:nix, github>UnstoppableMango/renovate-config:nix-deploys
 
 ### Community 13 - "community.ts"
 Cohesion: 0.33
@@ -124,21 +124,21 @@ Nodes (3): files, dotGithub, @pulumi/github
   README.md · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **21 isolated node(s):** `github>UnstoppableMango/renovate-config`, `schedule:monthly`, `@types/node`, `typescript`, `./tsconfig.json` (+16 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 128 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **22 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `@types/node`, `typescript` (+17 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 122 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ADR 0001: Agents never merge, enforced by policy rather than required approvals` connect `AI contribution policy` to `Rulesets and Pages`?**
-  _High betweenness centrality (0.300) - this node is a cross-community bridge._
-- **What connects `github>UnstoppableMango/renovate-config`, `schedule:monthly`, `@types/node` to the rest of the system?**
-  _21 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `GitHub repo declarations` be split into smaller, more focused modules?**
-  _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
-- **Why does `PublicRepo component` connect `Rulesets and Pages` to `GitHub repo declarations`?**
   _High betweenness centrality (0.298) - this node is a cross-community bridge._
+- **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys` to the rest of the system?**
+  _22 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `GitHub repo declarations` be split into smaller, more focused modules?**
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
+- **Why does `PublicRepo component` connect `Rulesets and Pages` to `GitHub repo declarations`?**
+  _High betweenness centrality (0.297) - this node is a cross-community bridge._
 - **Should `Package dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08307692307692308 - nodes in this community are weakly interconnected._
 
