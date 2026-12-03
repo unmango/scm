@@ -30,10 +30,6 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 });
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
 
-// Repositories calling unmango/ci's nix-ci.yml, which pushes to Cachix from main.
-const cachixRepoIds = [allRepos.charts, ci, allRepos.scm].map(x => x.repo.repoId);
-selectedOrgSecret('CACHIX_AUTH_TOKEN', config.requireSecret('cachixAuthToken'), cachixRepoIds);
-
 // Repositories calling unmango/ci's renovate-fixup.yml.
 const fixupRepoIds = [allRepos.charts].map(x => x.repo.repoId);
 new gh.ActionsOrganizationVariable('RENOVATE_FIXUP_APP_CLIENT_ID', {
