@@ -30,6 +30,16 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 });
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
 
+// Repositories calling unmango/ci's renovate-fixup.yml.
+const fixupRepoIds = [allRepos.charts].map(x => x.repo.repoId);
+new gh.ActionsOrganizationVariable('RENOVATE_FIXUP_APP_CLIENT_ID', {
+	variableName: 'RENOVATE_FIXUP_APP_CLIENT_ID',
+	value: config.require('renovateFixupAppClientId'),
+	visibility: 'selected',
+	selectedRepositoryIds: fixupRepoIds,
+});
+selectedOrgSecret('RENOVATE_FIXUP_APP_PRIVATE_KEY', config.requireSecret('renovateFixupAppPrivateKey'), fixupRepoIds);
+
 // The package-updates App is installed on the package collections alone.
 const collectionRepoIds = [allRepos.pkgs, allRepos.pulumipkgs, allRepos.kubepkgs].map(x => x.repo.repoId);
 new gh.ActionsOrganizationVariable('PACKAGE_UPDATES_APP_CLIENT_ID', {
