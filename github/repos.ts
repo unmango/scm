@@ -48,7 +48,6 @@ export const architecture = new PrivateRepo('architecture', {
 
 export const charts = new PublicRepo('charts', {
 	description: 'Smörgåsbord of Helm charts',
-	githubChecks: ['lint'],
 	pages: legacyGhPages,
 	pagesOptions: { import: 'charts' },
 });
@@ -147,7 +146,6 @@ export const humanity = new PublicRepo('humanity', {
 
 export const kubepkgs = new PublicRepo('kubepkgs', {
 	description: 'Nix packaged Kubernetes components and utilities',
-	githubChecks: ['build'],
 });
 
 export const kubebuilder = new PublicRepo('kubebuilder', {
