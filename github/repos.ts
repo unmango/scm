@@ -281,7 +281,6 @@ export const thecluster = new PublicRepo('thecluster', {
 
 export const theclusterOperator = new PublicRepo('thecluster-operator', {
 	description: 'Smörgåsbord of things a person might want running in their Kubernetes cluster',
-	githubChecks: ['Build and Test', 'Lint', 'Docker'],
 });
 
 export const treespec = new PublicRepo('treespec', {
