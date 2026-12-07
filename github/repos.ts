@@ -106,7 +106,6 @@ export const game = new PublicRepo('game', {
 
 export const go = new PublicRepo('go', {
 	description: 'Random Go crap',
-	githubChecks: ['Build and Test'],
 });
 
 // Functional programming types split out of unmango/go, served at go.unmango.dev/fp.
@@ -114,7 +113,6 @@ export const go = new PublicRepo('go', {
 export const goFp = new PublicRepo('go-fp', {
 	description: 'Functional programming types for Go',
 	topics: ['go', 'functional-programming', 'generics'],
-	githubChecks: ['Build and Test'],
 	autoInit: true,
 });
 
@@ -271,7 +269,6 @@ export const terraformProviderNetgear = new PublicRepo('terraform-provider-netge
 export const tfpkgs = new PublicRepo('tfpkgs', {
 	description: 'Terraform, providers, and plugins packaged for Nix',
 	topics: ['nix', 'nixpkgs', 'nix-flake', 'terraform'],
-	githubChecks: ['build'],
 });
 
 export const thecluster = new PublicRepo('thecluster', {
