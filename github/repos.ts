@@ -46,6 +46,13 @@ export const architecture = new PrivateRepo('architecture', {
 	description: 'Models of unmango repositories, running software, hardware, network, and plans for change',
 });
 
+export const backstage = new PublicRepo('backstage', {
+	description: 'Backstage developer portal for thecluster',
+	topics: ['backstage', 'developer-portal', 'nix', 'kubernetes'],
+	autoInit: true,
+	requiredGate: true,
+});
+
 export const charts = new PublicRepo('charts', {
 	description: 'Smörgåsbord of Helm charts',
 	pages: legacyGhPages,
