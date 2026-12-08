@@ -46,6 +46,15 @@ export const architecture = new PrivateRepo('architecture', {
 	description: 'Models of unmango repositories, running software, hardware, network, and plans for change',
 });
 
+// The Backstage developer portal served at backstage.thecluster.io.
+// autoInit gives it a main branch, so the first code lands through a pull request.
+export const backstage = new PublicRepo('backstage', {
+	description: 'Backstage developer portal for thecluster',
+	topics: ['backstage', 'developer-portal', 'nix', 'kubernetes'],
+	autoInit: true,
+	requiredGate: true,
+});
+
 export const charts = new PublicRepo('charts', {
 	description: 'Smörgåsbord of Helm charts',
 	pages: legacyGhPages,
