@@ -2,7 +2,14 @@ import * as gh from '@pulumi/github';
 import { Config, Input, output } from '@pulumi/pulumi';
 import './community';
 import * as allRepos from './repos';
-import { backstage, ci, terraformProviderAtproto, terraformProviderNetgear, theclusterOperator, wishlists } from './repos';
+import {
+	backstage,
+	ci,
+	terraformProviderAtproto,
+	terraformProviderNetgear,
+	theclusterOperator,
+	wishlists,
+} from './repos';
 
 // The Terraform Registry checks provider releases against every key registered on
 // the namespace, so one key signs them all. The registry accepts RSA and DSA keys only.
