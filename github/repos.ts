@@ -100,7 +100,6 @@ export const devctl = new PublicRepo('devctl', {
 export const enclave = new PublicRepo('enclave', {
 	description: 'Manage development environments in Kubernetes',
 	topics: ['kubernetes', 'operator', 'development-environment', 'kubebuilder', 'go'],
-	githubChecks: ['build', 'lint', 'test'],
 });
 
 export const game = new PublicRepo('game', {
