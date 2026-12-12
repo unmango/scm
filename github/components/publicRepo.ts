@@ -41,6 +41,8 @@ export interface PublicRepoArgs {
 	/** Passed through to the Pages resource, for adopting a site that already exists. */
 	pagesOptions?: CustomResourceOptions;
 	topics?: Input<Input<string>[]>;
+	/** Whether the repository has GitHub Discussions. Defaults to false. */
+	hasDiscussions?: Input<boolean>;
 	/** Passed through to the repository resource, for adopting one that already exists. */
 	repoOptions?: CustomResourceOptions;
 	/** Actors besides repository admins that may bypass the `main` ruleset. */
@@ -83,6 +85,7 @@ export class PublicRepo extends Repo {
 					template: args.template,
 					autoInit: args.autoInit,
 					topics: args.topics,
+					hasDiscussions: args.hasDiscussions ?? false,
 				},
 				repoOptions: args.repoOptions,
 				vulnerabilityAlerts: args.vulnerabilityAlerts,

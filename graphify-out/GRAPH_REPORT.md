@@ -1,7 +1,7 @@
 # Graph Report - scm  (2026-12-12)
 
 ## Corpus Check
-- 33 files · ~7,882 words
+- 33 files · ~7,901 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .lock 1, .nix 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `041c4bf6`
+- Built from commit: `ba0b71a3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
