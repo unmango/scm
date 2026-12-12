@@ -27,18 +27,15 @@ export const dotGithub = new PublicRepo('dotgithub', {
 
 export const actions = new PublicRepo('actions', {
 	description: 'Blessed GitHub Actions',
-	githubChecks: ['check'],
 });
 
 export const aferox = new PublicRepo('aferox', {
 	description: 'Implementations and utilities for github.com/spf13/afero',
-	githubChecks: ['Build and Test'],
 });
 
 export const apis = new PublicRepo('apis', {
 	description: 'Public API definitions',
 	topics: ['api', 'protobuf', 'grpc', 'openapi'],
-	githubChecks: ['check'],
 });
 
 // Private: it describes home hardware and network layout.
@@ -77,7 +74,6 @@ export const clanOperator = new PublicRepo('clan-operator', {
 
 export const cloudflareOperator = new PublicRepo('cloudflare-operator', {
 	description: 'Manage Cloudflare infrastructure in Kubernetes',
-	githubChecks: ['build', 'lint', 'test'],
 	pages: legacyGhPages,
 	pagesOptions: { import: 'cloudflare-operator' },
 });
@@ -104,7 +100,6 @@ export const enclave = new PublicRepo('enclave', {
 
 export const game = new PublicRepo('game', {
 	description: 'A gaming framework',
-	githubChecks: ['Build and Test'],
 	// The architecture site, deployed by the repository's pages workflow.
 	// #351's deploy disabled the site, so it is created rather than imported.
 	pages: { buildType: 'workflow' },
@@ -124,7 +119,6 @@ export const goFp = new PublicRepo('go-fp', {
 
 export const goMake = new PublicRepo('go-make', {
 	description: 'Makefile parsing library for Go',
-	githubChecks: ['Build and Test'],
 });
 
 export const goPrivateInternetAccess = new PublicRepo('go-pia', {
@@ -136,7 +130,6 @@ export const goPrivateInternetAccess = new PublicRepo('go-pia', {
 export const goGmk = new PublicRepo('gnumake-go', {
 	repoName: 'go-gmk',
 	description: 'Go bindings for the GNU Make loadable object API',
-	githubChecks: ['build'],
 	topics: ['go', 'make', 'gnumake', 'cgo', 'plugin'],
 });
 
@@ -160,7 +153,6 @@ export const kubebuilder = new PublicRepo('kubebuilder', {
 export const kubebuilderNix = new PublicRepo('kubebuilder-nix', {
 	description: 'Nix builders for Kubebuilder scaffolds and upgrades',
 	topics: ['nix', 'kubebuilder', 'kubernetes', 'operator'],
-	githubChecks: ['build'],
 });
 
 export const nift = new PublicRepo('nift', {
@@ -172,7 +164,6 @@ export const nift = new PublicRepo('nift', {
 export const nix2git = new PublicRepo('nix2git', {
 	description: 'Nix support for initializing and managing git repositories',
 	topics: ['nix', 'git', 'nix-flake', 'home-manager'],
-	githubChecks: ['check'],
 	// Moved from gitlab.com/unmango/nix/2git, so the repository already exists.
 	repoOptions: { import: 'nix2git' },
 });
@@ -259,14 +250,12 @@ export const terraform2crd = new PublicRepo('terraform2crd', {
 export const terraformProviderAtproto = new PublicRepo('terraform-provider-atproto', {
 	description: 'Terraform provider for AT Protocol records, with first-class Tangled support',
 	topics: ['terraform', 'opentofu', 'atproto', 'bluesky', 'tangled', 'go'],
-	githubChecks: ['build', 'codegen'],
 });
 
 // Registry-locked name, do not shorten.
 export const terraformProviderNetgear = new PublicRepo('terraform-provider-netgear', {
 	description: 'Terraform provider for (some) NetGear devices',
 	topics: ['terraform', 'opentofu', 'netgear', 'go'],
-	githubChecks: ['build', 'codegen'],
 	// Moved from gitlab.com/unmango/terraform/terraform-provider-netgear, so the
 	// repository already exists.
 	repoOptions: { import: 'terraform-provider-netgear' },
