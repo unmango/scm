@@ -1,7 +1,7 @@
-# Graph Report - scm  (2026-12-09)
+# Graph Report - scm  (2026-12-12)
 
 ## Corpus Check
-- 33 files · ~7,903 words
+- 33 files · ~7,882 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .lock 1, .nix 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `60114e35`
+- Built from commit: `041c4bf6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -74,8 +74,8 @@ Cohesion: 0.08
 Nodes (24): dependencies, @pulumi/github, @pulumi/pulumi, devDependencies, eslint, @eslint/js, @types/node, typescript (+16 more)
 
 ### Community 2 - "AI contribution policy"
-Cohesion: 0.14
-Nodes (20): github/community.ts (commits community health files to unmango/.github), Agent account, Agent contribution, AI-assisted contribution, AI contribution policy (glossary term), Automation account, Contribution, Disclosure (+12 more)
+Cohesion: 0.15
+Nodes (19): github/community.ts (commits community health files to unmango/.github), Agent account, Agent contribution, AI-assisted contribution, AI contribution policy (glossary term), Automation account, Contribution, Disclosure (+11 more)
 
 ### Community 3 - "Repo components"
 Cohesion: 0.12
@@ -98,8 +98,8 @@ Cohesion: 0.14
 Nodes (11): AppAuth, appJwt(), ApprovalPolicy, approvalRequest(), Auth, failure(), ForkPrApprovalArgs, headers (+3 more)
 
 ### Community 8 - "Agent docs and labels"
-Cohesion: 0.22
-Nodes (11): AGENTS.md (scm), github/labels.ts (ai-assisted, triage, wayfinder labels), graphify knowledge graph (graphify-out/), unmango/architecture, unmango-scm Pulumi program (one program for every forge), CLAUDE.md (imports AGENTS.md), Issue tracker: GitHub via gh CLI, PRs as a request surface: no (+3 more)
+Cohesion: 0.20
+Nodes (12): AGENTS.md (scm), github/labels.ts (ai-assisted, triage, wayfinder labels), graphify knowledge graph (graphify-out/), unmango/architecture, unmango-scm Pulumi program (one program for every forge), CLAUDE.md (imports AGENTS.md), Issue tracker: GitHub via gh CLI, PRs as a request surface: no (+4 more)
 
 ### Community 9 - "Rulesets and Pages"
 Cohesion: 0.28
