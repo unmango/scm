@@ -288,6 +288,7 @@ export const wishlists = new PublicRepo('wishlists', {
 	githubChecks: ['api', 'web', 'docker'],
 	// The rollout tracker, deployed by the repository's tracker workflow.
 	pages: { buildType: 'workflow' },
+	hasDiscussions: true,
 	// Licensed GPL-3.0, not the MIT template PublicRepo applies at creation.
 	repoOptions: { ignoreChanges: ['licenseTemplate'] },
 });
