@@ -17,9 +17,19 @@ Commit `graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, and `graphify-
 
 ## Agent skills
 
+### VCS
+
+git, remote `origin`, default branch `main`.
+See `docs/agents/vcs.md`.
+
+### Forge
+
+GitHub at `github.com/unmango/scm`, through the `gh` CLI.
+See `docs/agents/forge.md`.
+
 ### Issue tracker
 
-Issues are tracked in this repo's GitHub Issues, through the `gh` CLI.
+Issues are tracked in this repo's GitHub issues at `github.com/unmango/scm`, through the `gh` CLI.
 See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
