@@ -27,7 +27,7 @@ Private repos use a minimal configuration without branch rulesets.
 ```
 index.ts                # Entrypoint: imports each forge's program
 github/
-  index.ts              # Organization secrets and stack outputs
+  index.ts              # Actions secrets and stack outputs
   repos.ts              # All repos declared here
   components/
     repo.ts             # Base class: shared defaults for all repos

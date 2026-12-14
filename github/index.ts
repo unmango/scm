@@ -69,6 +69,55 @@ selectedOrgSecret(
 	collectionRepoIds,
 );
 
+// One organization secret name holds one value, and each Cachix cache has its own token.
+const cachixTokens = config.requireSecretObject<Record<string, string>>('cachixTokens');
+const reposByCache: Record<string, (keyof typeof allRepos)[]> = {
+	'unmango-pkgs': ['pkgs'],
+	'unmango-pulumipkgs': ['pulumipkgs'],
+	'unmango-kubepkgs': ['kubepkgs'],
+	'unmango-tfpkgs': ['tfpkgs'],
+	unstoppablemango: [
+		'actions',
+		'aferox',
+		'apis',
+		'backstage',
+		'charts',
+		'ci',
+		'cloudflareOperator',
+		'containers',
+		'devctl',
+		'enclave',
+		'game',
+		'go',
+		'goFp',
+		'goGmk',
+		'goMake',
+		'kubebuilderNix',
+		'nix2git',
+		'notsystemd',
+		'scm',
+		'slip',
+		'terraformProviderAtproto',
+		'terraformProviderNetgear',
+		'theclusterOperator',
+		'treespec',
+		'wishlists',
+	],
+};
+for (const [cache, names] of Object.entries(reposByCache)) {
+	const token = cachixTokens.apply(tokens => {
+		if (!tokens[cache]) throw new Error(`cachixTokens has no token for ${cache}`);
+		return tokens[cache];
+	});
+	for (const name of names) {
+		new gh.ActionsSecret(`${name}-CACHIX_AUTH_TOKEN`, {
+			repository: allRepos[name].repo.name,
+			secretName: 'CACHIX_AUTH_TOKEN',
+			value: token,
+		});
+	}
+}
+
 export const repos = output(Object.values(allRepos).map(x => x.repo.name)).apply(names => [...names].sort());
 
 // An Actions secret only the given repositories can read. Which repositories

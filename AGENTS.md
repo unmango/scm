@@ -90,6 +90,7 @@ It authenticates as the same app as the github provider, from the stack's config
 **`github/labels.ts`** — Labels every repo gets by default: AI disclosure (`ai-assisted`), triage, and wayfinder.
 
 **`github/index.ts`** — Organization-level resources (Actions secrets, each with an `ActionsOrganizationSecretRepositories` listing the repositories that can read it) and the `repos` stack output, derived from every export of `repos.ts`.
+It also gives each public Nix repo a repository `CACHIX_AUTH_TOKEN` secret, its cache's token from the `cachixTokens` config object keyed by cache name.
 
 ### Authentication
 
