@@ -36,7 +36,6 @@ jobs:
         run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
 
   pulumi:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     concurrency:
       group: pulumi-prod
@@ -67,43 +66,3 @@ jobs:
 
       - name: Preview
         run: nix develop -c make preview
-
-  # Kept out of `required`, which gates merges, not deploys.
-  deploy:
-    needs: [nix]
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pulumi-prod
-      queue: max
-    env:
-      PULUMI_FLAGS: ${{ github.actor == 'renovate[bot]' && '--expect-no-changes' || '' }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Install Nix
-        uses: unmango/actions/setup-nix@a7b67d7c4b23b27a6d3455339ddd7ae08d0b2a25 # v2.1.0
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      # Gates finish out of order, so an older run must not undo a newer deploy.
-      - name: Check main is still this commit
-        id: main
-        run: |
-          sha=$(git ls-remote --exit-code origin refs/heads/main)
-          echo "sha=${sha%%[[:space:]]*}" >> "$GITHUB_OUTPUT"
-
-      - name: Pulumi login
-        if: steps.main.outputs.sha == github.sha
-        uses: pulumi/auth-actions@v2
-        with:
-          organization: UnstoppableMango
-          requested-token-type: urn:pulumi:token-type:access_token:personal
-          scope: user:UnstoppableMango
-
-      - name: Deploy
-        if: steps.main.outputs.sha == github.sha
-        run: nix develop -c make up
-        env:
-          PULUMI_FLAGS: --yes ${{ env.PULUMI_FLAGS }}
