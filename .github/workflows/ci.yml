@@ -36,12 +36,13 @@ jobs:
         run: jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS"
 
   pulumi:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     concurrency:
       group: pulumi-prod
       queue: max
     env:
-      PULUMI_FLAGS: ${{ github.actor == 'renovate[bot]' && '--expect-no-changes' || '' }}
+      PULUMI_FLAGS: ${{ github.actor == 'thecluster-bot[bot]' && '--expect-no-changes' || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

@@ -20,7 +20,7 @@ jobs:
       queue: max
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
-      PULUMI_FLAGS: ${{ github.event.workflow_run.actor.login == 'renovate[bot]' && '--expect-no-changes' || '' }}
+      PULUMI_FLAGS: ${{ github.event.workflow_run.actor.login == 'thecluster-bot[bot]' && '--expect-no-changes' || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
