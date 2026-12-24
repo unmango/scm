@@ -179,10 +179,10 @@
   dependencies:
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/core@2.12.1", "@opentelemetry/core@^2.9":
-  version "2.12.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/core/-/core-2.12.1.tgz#0b4b88b50f4bb31f91f142e3a3b25022cc6ba126"
-  integrity sha512-3hr6Pj0/G0oVgIGb97IVcw9BjZ6eudonKjrmQxw7JquyU/XmVbJelkmyoU0sT/OvHGkv+r1tcrwv8MbSX7aKHw==
+"@opentelemetry/core@2.12.2", "@opentelemetry/core@^2.9":
+  version "2.12.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/core/-/core-2.12.2.tgz#c4024914c227402ef97bc2fff063e8960b3292a6"
+  integrity sha512-4co/p65IsiwdAQznSrZ/V3/ABPp7ymix48IHhTX4ay9fPfb6wXjf5kITJ8yWYGEfclTbEkNIrS1RKR3Bk6CxQg==
   dependencies:
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
@@ -205,13 +205,13 @@
     "@opentelemetry/sdk-trace" "2.9.0"
 
 "@opentelemetry/exporter-zipkin@^2.9":
-  version "2.12.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-zipkin/-/exporter-zipkin-2.12.1.tgz#991cad579470cd23aa78ff0e1e58a921bfbe4a76"
-  integrity sha512-OVYgxxuOk6Gi++PZVCUO4Nspg6ElT+pBToorq7coxLgkKRaBzQ2va/z1dOY/21tufwvP6ID5TSCxmCFW2HLkiA==
+  version "2.12.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/exporter-zipkin/-/exporter-zipkin-2.12.2.tgz#6df862047995615c91f0401e7c5475c320828955"
+  integrity sha512-b9wy3JyGNIgGuh6YEJMusxpzFeSLIA3tgvpDorHFuHn8FOlnlEGicSrM9FH+l7VxthhU8rE4EZyztiqG9SbzcA==
   dependencies:
-    "@opentelemetry/core" "2.12.1"
-    "@opentelemetry/resources" "2.12.1"
-    "@opentelemetry/sdk-trace" "2.12.1"
+    "@opentelemetry/core" "2.12.2"
+    "@opentelemetry/resources" "2.12.2"
+    "@opentelemetry/sdk-trace" "2.12.2"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/instrumentation-grpc@^0.220":
@@ -269,12 +269,12 @@
     "@opentelemetry/core" "2.12.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/resources@2.12.1", "@opentelemetry/resources@^2.9":
-  version "2.12.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/resources/-/resources-2.12.1.tgz#5e557b80a1c6e69995d5774f19b6c73bfbc692ee"
-  integrity sha512-IwrNcuLCvnJAnNLkXxx0Uw+rjBkVW6VGQrhd7PanNf0LavOzkTk9sDAjdqegM7p/VdxefNRrii6d+wBRJfz35g==
+"@opentelemetry/resources@2.12.2", "@opentelemetry/resources@^2.9":
+  version "2.12.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/resources/-/resources-2.12.2.tgz#72b33e8c4850273291f5469f8e4e5a7635148582"
+  integrity sha512-O9KHazb57JbkBl/Nj3KHxEo2yOe6FcUW/P4s8TR3GKVA4H021IeBW8OGqFlUJk8+x1+x72cJG9+R/aRh1WzAuA==
   dependencies:
-    "@opentelemetry/core" "2.12.1"
+    "@opentelemetry/core" "2.12.2"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/resources@2.9.0":
@@ -331,13 +331,13 @@
     "@opentelemetry/resources" "2.12.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
-"@opentelemetry/sdk-trace@2.12.1":
-  version "2.12.1"
-  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-trace/-/sdk-trace-2.12.1.tgz#7ac5b9a394a6599c4ce698e21ede469ba246df0c"
-  integrity sha512-vANdmCYnn+Ka/alBKxwICMl4Koa+aQBlRC9zAZy+Ig1Obbo3RZt2oiyv+8/gET5rrBBYrO3YniPcXfwZrN01rg==
+"@opentelemetry/sdk-trace@2.12.2":
+  version "2.12.2"
+  resolved "https://registry.yarnpkg.com/@opentelemetry/sdk-trace/-/sdk-trace-2.12.2.tgz#de99e5a2cf0d0832efcce4f69275e56f685f2eec"
+  integrity sha512-ed/nVbQUNWvrcH9SqlZq+KXI/T2K9R8X12oU6KlDfTZNA5JfmnrOjOO4Ak+Ls3KR/hNYrq0IG5sG0TcUgYKZ7A==
   dependencies:
-    "@opentelemetry/core" "2.12.1"
-    "@opentelemetry/resources" "2.12.1"
+    "@opentelemetry/core" "2.12.2"
+    "@opentelemetry/resources" "2.12.2"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/sdk-trace@2.9.0":
@@ -409,9 +409,9 @@
     "@pulumi/pulumi" "^3.142.0"
 
 "@pulumi/pulumi@^3.142.0", "@pulumi/pulumi@^3.162.0":
-  version "3.280.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.280.0.tgz#3ed3650b07ac76d4a56fec34388f0da96e2110d4"
-  integrity sha512-pbY/etNqDail4iyjhPZKQ/M+VWtnmVEugPbHHgik48OPk0wBo1TDe2H7DilykYfKsMvCd2l02s29xWu7/Bnrcw==
+  version "3.283.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.283.0.tgz#ae6170c0447f2117fc6789261dc6d08a042c0a9d"
+  integrity sha512-AZZvc4MjSS2YoMpROdXl8nt5qYaFzZ39IMLMXMD5srLivckuS2LgQUIysgfqDs1t1scgtDRHGaAjLfvt3ZslXw==
   dependencies:
     "@grpc/grpc-js" "^1.10.1"
     "@logdna/tail-file" "^2.0.6"
@@ -679,9 +679,9 @@ emoji-regex@^8.0.0:
   integrity sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==
 
 es-module-lexer@^3.0.4:
-  version "3.0.5"
-  resolved "https://registry.yarnpkg.com/es-module-lexer/-/es-module-lexer-3.0.5.tgz#57c9b204a2055f8d6ea831a55dbfeff8fd1fa7c9"
-  integrity sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==
+  version "3.0.6"
+  resolved "https://registry.yarnpkg.com/es-module-lexer/-/es-module-lexer-3.0.6.tgz#588c80eefe80a20c3279fe70f8ca8e957289155c"
+  integrity sha512-dxejjGGOnn4W1HOwgTTXHJS6aFcjtxe78wgC5RqzukY/OtlU7xkXmWN0EwNfYvMO1obVaWVrghLsyqm8ego/qw==
 
 escalade@^3.1.1:
   version "3.2.0"
@@ -906,9 +906,9 @@ ignore@^7.0.5:
   integrity sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==
 
 import-in-the-middle@^3.0.0:
-  version "3.7.1"
-  resolved "https://registry.yarnpkg.com/import-in-the-middle/-/import-in-the-middle-3.7.1.tgz#f5fb3cc356761ba906bd8e6287d592b078d3693f"
-  integrity sha512-Bxnb2pIpS1C2PdtpQH6rar03EPLcOWUSb1xH+3MLKcEBwe/OiKide3RzMYbTAiasYjzJriehz5rdPZ5KFJSN6w==
+  version "3.7.2"
+  resolved "https://registry.yarnpkg.com/import-in-the-middle/-/import-in-the-middle-3.7.2.tgz#147508c06f48eebb5481c07fa6c064537356528e"
+  integrity sha512-tBo4Mp1GpNam7jDZqMTKPW0ahC5EtlitIRU5O6Bfbk+GXC7ac6cwlQu2j/f7cevrXEisZQ+VlPMsDtvVJd4xoQ==
   dependencies:
     cjs-module-lexer "^2.2.0"
     es-module-lexer "^3.0.4"
