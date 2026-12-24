@@ -20,7 +20,7 @@ jobs:
       queue: max
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
-      PULUMI_FLAGS: ${{ github.event.workflow_run.actor.login == 'thecluster-bot[bot]' && '--expect-no-changes' || '' }}
+      RENOVATE: ${{ github.event.workflow_run.actor.login == 'thecluster-bot[bot]' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -47,8 +47,9 @@ jobs:
           requested-token-type: urn:pulumi:token-type:access_token:personal
           scope: user:UnstoppableMango
 
+      # `pulumi up --expect-no-changes` fails only after applying, so a Renovate merge only previews.
       - name: Deploy
         if: steps.main.outputs.sha == env.SHA
-        run: nix develop -c make up
+        run: nix develop -c make ${{ env.RENOVATE == 'true' && 'preview' || 'up' }}
         env:
-          PULUMI_FLAGS: --yes ${{ env.PULUMI_FLAGS }}
+          PULUMI_FLAGS: ${{ env.RENOVATE == 'true' && '--expect-no-changes' || '--yes' }}
