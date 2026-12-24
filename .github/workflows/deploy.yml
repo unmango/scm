@@ -1,0 +1,53 @@
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    # A fork PR's branch can be named main too.
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pulumi-prod
+      queue: max
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }}
+
+      - name: Install Nix
+        uses: unmango/actions/setup-nix@a7b67d7c4b23b27a6d3455339ddd7ae08d0b2a25 # v2.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Runs finish out of order, so an older one must not undo a newer deploy.
+      - name: Check main is still this commit
+        id: main
+        run: |
+          sha=$(git ls-remote --exit-code origin refs/heads/main)
+          echo "sha=${sha%%[[:space:]]*}" >> "$GITHUB_OUTPUT"
+
+      - name: Pulumi login
+        if: steps.main.outputs.sha == env.SHA
+        uses: pulumi/auth-actions@v2
+        with:
+          organization: UnstoppableMango
+          requested-token-type: urn:pulumi:token-type:access_token:personal
+          scope: user:UnstoppableMango
+
+      - name: Deploy
+        if: steps.main.outputs.sha == env.SHA
+        run: nix develop -c make up
+        env:
+          PULUMI_FLAGS: --yes
