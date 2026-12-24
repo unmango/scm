@@ -46,14 +46,33 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
 
 // Repositories calling unmango/ci's renovate-fixup.yml.
-const fixupRepoIds = [allRepos.charts, ci].map(x => x.repo.repoId);
+const fixupRepos = { charts: allRepos.charts, ci };
 new gh.ActionsOrganizationVariable('RENOVATE_FIXUP_APP_CLIENT_ID', {
 	variableName: 'RENOVATE_FIXUP_APP_CLIENT_ID',
 	value: config.require('renovateFixupAppClientId'),
 	visibility: 'selected',
-	selectedRepositoryIds: fixupRepoIds,
+	selectedRepositoryIds: Object.values(fixupRepos).map(x => x.repo.repoId),
 });
-selectedOrgSecret('RENOVATE_FIXUP_APP_PRIVATE_KEY', config.requireSecret('renovateFixupAppPrivateKey'), fixupRepoIds);
+// The key can write to every repository the App is installed on, and any branch's
+// workflows can read an org or repository secret, so only main gets it.
+for (const [name, { repo }] of Object.entries(fixupRepos)) {
+	const environment = new gh.RepositoryEnvironment(`${name}-renovate-fixup`, {
+		repository: repo.name,
+		environment: 'renovate-fixup',
+		deploymentBranchPolicy: { protectedBranches: false, customBranchPolicies: true },
+	});
+	const mainOnly = new gh.RepositoryEnvironmentDeploymentPolicy(`${name}-renovate-fixup`, {
+		repository: repo.name,
+		environment: environment.environment,
+		branchPattern: 'main',
+	});
+	new gh.ActionsEnvironmentSecret(`${name}-renovate-fixup`, {
+		repository: repo.name,
+		environment: environment.environment,
+		secretName: 'RENOVATE_FIXUP_APP_PRIVATE_KEY',
+		value: config.requireSecret('renovateFixupAppPrivateKey'),
+	}, { dependsOn: mainOnly });
+}
 
 // The package-updates App is installed on the package collections alone.
 const collectionRepoIds = [allRepos.pkgs, allRepos.pulumipkgs, allRepos.kubepkgs].map(x => x.repo.repoId);
