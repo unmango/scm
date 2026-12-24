@@ -46,7 +46,7 @@ new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
 selectedOrgSecret('RELEASE_APP_PRIVATE_KEY', config.requireSecret('releaseAppPrivateKey'), releaseAppRepoIds);
 
 // Repositories calling unmango/ci's renovate-fixup.yml.
-const fixupRepoIds = [allRepos.charts].map(x => x.repo.repoId);
+const fixupRepoIds = [allRepos.charts, ci].map(x => x.repo.repoId);
 new gh.ActionsOrganizationVariable('RENOVATE_FIXUP_APP_CLIENT_ID', {
 	variableName: 'RENOVATE_FIXUP_APP_CLIENT_ID',
 	value: config.require('renovateFixupAppClientId'),
