@@ -1,17 +1,17 @@
-# Graph Report - scm  (2026-12-24)
+# Graph Report - scm  (2026-12-27)
 
 ## Corpus Check
-- 40 files · ~8,669 words
+- 40 files · ~8,802 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .lock 1, .envrc 1)
 
 ## Summary
-- 352 nodes · 427 edges · 19 communities (18 shown, 1 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.86)
+- 354 nodes · 429 edges · 20 communities (18 shown, 2 thin omitted)
+- Extraction: 96% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `04adf60a`
+- Built from commit: `a00e49e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,7 +26,7 @@
 - Gitea program
 - deploy
 - Rulesets and Pages
-- required
+- pulumi
 - Renovate config
 - MCP config
 - community.ts
@@ -35,6 +35,7 @@
 - Forge: GitHub
 - VCS: git
 - steps
+- required
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 12 edges
@@ -68,7 +69,7 @@
 - **Community health files committed to unmango/.github** — agents_github_community_ts, github_community_ai_policy_ai_contribution_policy, github_community_contributing_contributing_guide, github_community_pull_request_template_pr_template [EXTRACTED 1.00]
 - **AI disclosure flow across glossary, policy, PR template and labels** — context_disclosure, context_substantive_content, github_community_ai_policy_disclose_own_focus, github_community_pull_request_template_ai_disclosure_checkbox, agents_github_labels_ts [INFERRED 0.85]
 
-## Communities (19 total, 1 thin omitted)
+## Communities (20 total, 2 thin omitted)
 
 ### Community 0 - "GitHub repo declarations"
 Cohesion: 0.05
@@ -84,11 +85,11 @@ Nodes (31): AGENTS.md (scm), github/community.ts (commits community health files
 
 ### Community 3 - "Repo components"
 Cohesion: 0.10
-Nodes (22): ForkPrApproval, LabelArgs, PrivateRepo, PrivateRepoArgs, adminBypass, defaultGitHubChecks, getGitHubStatusChecks(), getRequiredStatusChecks() (+14 more)
+Nodes (23): ForkPrApproval, LabelArgs, PrivateRepo, PrivateRepoArgs, adminBypass, defaultGitHubChecks, getGitHubStatusChecks(), getRequiredStatusChecks() (+15 more)
 
 ### Community 4 - "Org secrets and community files"
-Cohesion: 0.12
-Nodes (14): collectionRepoIds, config, fixupRepos, providerRepos, releaseAppRepoIds, releaseSigningSecrets, repos, backstage (+6 more)
+Cohesion: 0.11
+Nodes (16): cachixTokens, collectionRepoIds, config, fixupRepos, providerRepos, releaseAppRepoIds, releaseSigningSecrets, repos (+8 more)
 
 ### Community 5 - "CI, auth and Gitea config"
 Cohesion: 0.13
@@ -110,17 +111,13 @@ Nodes (18): group, queue, concurrency, env, if, runs-on, SHA, jobs (+10 more)
 Cohesion: 0.28
 Nodes (8): main branch ruleset (required PRs, status checks via integration 15368, linear history), PrivateRepo component, PublicRepo component, Repo (abstract base component), RepositoryPages child resource, Branch protection on default branch (README: includes commit signatures, auto-merge enabled), Hercules CI badge, unmango/scm README
 
-### Community 10 - "required"
-Cohesion: 0.05
-Nodes (45): concurrency, cancel-in-progress, group, queue, NEEDS, PULUMI_FLAGS, jobs, nix (+37 more)
+### Community 10 - "pulumi"
+Cohesion: 0.07
+Nodes (28): concurrency, cancel-in-progress, group, queue, PULUMI_FLAGS, jobs, nix, pulumi (+20 more)
 
 ### Community 11 - "Renovate config"
 Cohesion: 0.33
 Nodes (5): extends, $schema, github>UnstoppableMango/renovate-config, github>UnstoppableMango/renovate-config:nix, github>UnstoppableMango/renovate-config:nix-deploys
-
-### Community 13 - "community.ts"
-Cohesion: 0.33
-Nodes (3): files, dotGithub, @pulumi/github
 
 ### Community 14 - "config"
 Cohesion: 0.10
@@ -142,6 +139,10 @@ Nodes (3): Operations, Stacking, VCS: git
 Cohesion: 0.14
 Nodes (14): steps, PULUMI_FLAGS, env, id, if, name, run, uses (+6 more)
 
+### Community 19 - "required"
+Cohesion: 0.12
+Nodes (17): NEEDS, required, steps, if, needs, permissions, runs-on, steps (+9 more)
+
 ## Ambiguous Edges - Review These
 - `main branch ruleset (required PRs, status checks via integration 15368, linear history)` → `Branch protection on default branch (README: includes commit signatures, auto-merge enabled)`  [AMBIGUOUS]
   README.md · relation: semantically_similar_to
@@ -150,8 +151,8 @@ Nodes (14): steps, PULUMI_FLAGS, env, id, if, name, run, uses (+6 more)
 
 ## Knowledge Gaps
 - **19 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `github/index.ts (org Actions secrets, repos output)`, `unmango-scm Pulumi project (nodejs, yarn)` (+14 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 196 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 198 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
