@@ -1,17 +1,17 @@
 # Graph Report - scm  (2026-12-31)
 
 ## Corpus Check
-- 39 files · ~8,582 words
+- 40 files · ~8,732 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 8 file(s) not represented in the graph (top: (none) 5, .lock 1, .nix 1)
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .lock 1, .envrc 1)
 
 ## Summary
-- 351 nodes · 433 edges · 19 communities (18 shown, 1 thin omitted)
+- 353 nodes · 429 edges · 19 communities (18 shown, 1 thin omitted)
 - Extraction: 96% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e4901a0d`
+- Built from commit: `a8319426`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -83,7 +83,7 @@ Cohesion: 0.09
 Nodes (31): AGENTS.md (scm), github/community.ts (commits community health files to unmango/.github), github/labels.ts (ai-assisted, triage, wayfinder labels), graphify knowledge graph (graphify-out/), unmango/architecture, unmango-scm Pulumi program (one program for every forge), CLAUDE.md (imports AGENTS.md), Agent account (+23 more)
 
 ### Community 3 - "Repo components"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (22): ForkPrApproval, LabelArgs, PrivateRepo, PrivateRepoArgs, adminBypass, defaultGitHubChecks, getGitHubStatusChecks(), getRequiredStatusChecks() (+14 more)
 
 ### Community 4 - "Org secrets and community files"
@@ -150,7 +150,7 @@ Nodes (14): steps, PULUMI_FLAGS, env, id, if, name, run, uses (+6 more)
 
 ## Knowledge Gaps
 - **19 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `github/index.ts (org Actions secrets, repos output)`, `unmango-scm Pulumi project (nodejs, yarn)` (+14 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 193 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 196 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -161,7 +161,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys` to the rest of the system?**
   _19 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `GitHub repo declarations` be split into smaller, more focused modules?**
-  _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
 - **Why does `PublicRepo component` connect `Rulesets and Pages` to `GitHub repo declarations`?**
   _High betweenness centrality (0.127) - this node is a cross-community bridge._
 - **Should `Package dependencies` be split into smaller, more focused modules?**
