@@ -219,6 +219,19 @@ export const s4 = new PublicRepo('s4', {
 	topics: ['s3', 'object-storage', 'testing', 'wasm', 'aspire'],
 });
 
+export const safir = new PublicRepo('safir', {
+	description: 'Cloud native media management platform',
+	// Every CI workflow is path-filtered, so no check reports on every pull request.
+	githubChecks: [],
+	repoOptions: {
+		import: 'safir',
+		// The import fails on settings that differ from the PublicRepo defaults.
+		// allowRebaseMerge can go once the import has deployed. licenseTemplate
+		// stays: safir is GPL-3.0, not the MIT template applied at creation.
+		ignoreChanges: ['allowRebaseMerge', 'licenseTemplate'],
+	},
+});
+
 export const scm = new PublicRepo('scm', {
 	description: 'unmango source control infrastructure',
 	topics: ['pulumi', 'iac', 'github'],
