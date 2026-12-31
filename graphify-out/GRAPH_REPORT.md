@@ -1,17 +1,17 @@
-# Graph Report - scm  (2026-12-24)
+# Graph Report - scm  (2026-12-31)
 
 ## Corpus Check
-- 40 files · ~8,669 words
+- 40 files · ~8,741 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .lock 1, .envrc 1)
 
 ## Summary
-- 352 nodes · 427 edges · 19 communities (18 shown, 1 thin omitted)
+- 353 nodes · 428 edges · 19 communities (18 shown, 1 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `04adf60a`
+- Built from commit: `7fdfb23a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -26,7 +26,7 @@
 - Gitea program
 - deploy
 - Rulesets and Pages
-- required
+- pulumi
 - Renovate config
 - MCP config
 - community.ts
@@ -39,14 +39,14 @@
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 12 edges
 2. `config` - 11 edges
-3. `AI contribution policy (AI_POLICY.md)` - 11 edges
-4. `Provider` - 10 edges
-5. `steps` - 8 edges
-6. `@pulumi/pulumi` - 8 edges
-7. `@pulumi/github` - 7 edges
-8. `pulumi CI job (pulumi-prod concurrency, thecluster runner)` - 7 edges
-9. `required` - 6 edges
-10. `pulumi` - 6 edges
+3. `Provider` - 10 edges
+4. `steps` - 8 edges
+5. `@pulumi/pulumi` - 8 edges
+6. `@pulumi/github` - 7 edges
+7. `pulumi CI job (pulumi-prod concurrency, thecluster runner)` - 7 edges
+8. `required` - 6 edges
+9. `pulumi` - 6 edges
+10. `deploy` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `pulumi CI job (pulumi-prod concurrency, thecluster runner)` --shares_data_with--> `Stack UnstoppableMango/unmango-scm/prod`  [INFERRED]
@@ -72,7 +72,7 @@
 
 ### Community 0 - "GitHub repo declarations"
 Cohesion: 0.05
-Nodes (38): github/index.ts (org Actions secrets, repos output), actions, aferox, apis, architecture, charts, clanOperator, cloudflareOperator (+30 more)
+Nodes (39): github/index.ts (org Actions secrets, repos output), actions, aferox, apis, architecture, charts, clanOperator, cloudflareOperator (+31 more)
 
 ### Community 1 - "Package dependencies"
 Cohesion: 0.11
@@ -110,7 +110,7 @@ Nodes (18): group, queue, concurrency, env, if, runs-on, SHA, jobs (+10 more)
 Cohesion: 0.28
 Nodes (8): main branch ruleset (required PRs, status checks via integration 15368, linear history), PrivateRepo component, PublicRepo component, Repo (abstract base component), RepositoryPages child resource, Branch protection on default branch (README: includes commit signatures, auto-merge enabled), Hercules CI badge, unmango/scm README
 
-### Community 10 - "required"
+### Community 10 - "pulumi"
 Cohesion: 0.05
 Nodes (45): concurrency, cancel-in-progress, group, queue, NEEDS, PULUMI_FLAGS, jobs, nix (+37 more)
 
@@ -150,7 +150,7 @@ Nodes (14): steps, PULUMI_FLAGS, env, id, if, name, run, uses (+6 more)
 
 ## Knowledge Gaps
 - **19 isolated node(s):** `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys`, `github/index.ts (org Actions secrets, repos output)`, `unmango-scm Pulumi project (nodejs, yarn)` (+14 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 196 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 197 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -161,7 +161,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `github>UnstoppableMango/renovate-config`, `github>UnstoppableMango/renovate-config:nix`, `github>UnstoppableMango/renovate-config:nix-deploys` to the rest of the system?**
   _19 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `GitHub repo declarations` be split into smaller, more focused modules?**
-  _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.047619047619047616 - nodes in this community are weakly interconnected._
 - **Why does `PublicRepo component` connect `Rulesets and Pages` to `GitHub repo declarations`?**
   _High betweenness centrality (0.127) - this node is a cross-community bridge._
 - **Should `Package dependencies` be split into smaller, more focused modules?**
