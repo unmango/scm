@@ -221,8 +221,7 @@ export const s4 = new PublicRepo('s4', {
 
 export const safir = new PublicRepo('safir', {
 	description: 'Cloud native media management platform',
-	// Every CI workflow is path-filtered, so no check reports on every pull request.
-	githubChecks: [],
+	githubChecks: ['build', 'chart'],
 	repoOptions: {
 		import: 'safir',
 		// The import fails on settings that differ from the PublicRepo defaults.
