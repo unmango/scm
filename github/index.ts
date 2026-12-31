@@ -5,6 +5,7 @@ import * as allRepos from './repos';
 import {
 	backstage,
 	ci,
+	safir,
 	terraformProviderAtproto,
 	terraformProviderNetgear,
 	tfpkgs,
@@ -27,7 +28,7 @@ for (const [name, value] of Object.entries(releaseSigningSecrets)) {
 // release-please tags releases with the release app's token, because a tag pushed
 // with GITHUB_TOKEN does not start the workflow that publishes the release: goreleaser
 // for the providers, the chart and image for wishlists, and the image for
-// thecluster-operator and backstage. tfpkgs needs it so its release PRs start CI.
+// thecluster-operator and backstage. tfpkgs and safir need it so their release PRs start CI.
 // ci's health workflow mints its read and issue tokens from the same app.
 const releaseAppRepoIds = [
 	...providerRepos,
@@ -35,6 +36,7 @@ const releaseAppRepoIds = [
 	theclusterOperator,
 	backstage,
 	tfpkgs,
+	safir,
 	ci,
 ].map(x => x.repo.repoId);
 new gh.ActionsOrganizationVariable('RELEASE_APP_CLIENT_ID', {
