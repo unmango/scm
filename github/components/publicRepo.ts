@@ -45,7 +45,7 @@ export interface PublicRepoArgs {
 	hasDiscussions?: Input<boolean>;
 	/** Passed through to the repository resource, for adopting one that already exists. */
 	repoOptions?: CustomResourceOptions;
-	/** Actors besides repository admins that may bypass the `main` ruleset. */
+	/** Actors that may bypass the `main` ruleset. Admins bypass in `pull_request` mode unless an entry here gives them another. */
 	rulesetBypassActors?: Input<Input<RepositoryRulesetBypassActor>[]>;
 	/** Passed through to the `main` ruleset resource, for adopting one that already exists. */
 	rulesetOptions?: CustomResourceOptions;
@@ -112,7 +112,11 @@ export class PublicRepo extends Repo {
 				repository: repo.name,
 				enforcement: 'active',
 				target: 'branch',
-				bypassActors: output(args.rulesetBypassActors ?? []).apply(x => [adminBypass, ...x]),
+				bypassActors: output(args.rulesetBypassActors ?? []).apply(x =>
+					x.some(a => a.actorType === adminBypass.actorType && a.actorId === adminBypass.actorId)
+						? x
+						: [adminBypass, ...x]
+				),
 				conditions: {
 					refName: {
 						includes: ['~DEFAULT_BRANCH'],
