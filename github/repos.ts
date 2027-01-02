@@ -217,7 +217,8 @@ export const pkgs = new PublicRepo('pkgs', {
 // The GitHub Mirror of gitea.thecluster.io/unmango/release-kindly, declared in scm/self.
 // Its push mirror authenticates as a repository admin, so admins bypass the ruleset on every push.
 export const releaseKindly = new PublicRepo('release-kindly', {
-	description: 'Release automation in the style of release-please, for forges other than GitHub (mirror of gitea.thecluster.io/unmango/release-kindly)',
+	description:
+		'Release automation in the style of release-please, for forges other than GitHub (mirror of gitea.thecluster.io/unmango/release-kindly)',
 	githubChecks: [],
 	rulesetBypassActors: [{ actorId: 5, actorType: 'RepositoryRole', bypassMode: 'always' }],
 });
